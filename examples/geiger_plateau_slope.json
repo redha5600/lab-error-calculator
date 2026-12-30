@@ -1,0 +1,12 @@
+{
+ "note": "Nuclear Physics Laboratory, experiment 1: counts per minute at 340 V and at 520 V, read three times each. The slope of the plateau, in percent per volt. The voltages are taken as exact.",
+ "note_ar": "مختبر النووية، التجربة 1: العدّ في الدقيقة عند 340 و520 فولت، ثلاث قراءات لكل منهما. ميل الهضبة، نسبة مئوية لكل فولت. والجهدان مضبوطان.",
+ "formula": "s = 100(N2 − N1)/(N1·(V2 − V1))",
+ "values": {
+  "N1": "1664 1593 1634",
+  "N2": "1697 1746 1694",
+  "V1": 340,
+  "V2": 520
+ },
+ "unit": "%/V"
+}

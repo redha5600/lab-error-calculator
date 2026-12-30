@@ -1,0 +1,11 @@
+{
+ "note": "The simple pendulum: a textbook example, not a measurement of mine.",
+ "note_ar": "البندول البسيط: مثال من الكتب، لا قياس لي.",
+ "formula": "g = 4π²L/T²",
+ "values": {
+  "L": "1.000 ± 0.001",
+  "T": "2.007 ± 0.005"
+ },
+ "unit": "m/s²",
+ "accepted": 9.81
+}

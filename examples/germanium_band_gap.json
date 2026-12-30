@@ -1,0 +1,14 @@
+{
+ "note": "Solid State Laboratory, experiment 3: m is the size of the slope of ln σ against 1/T, in kelvin, with its error from the least-squares fit of 13 readings; k is Boltzmann's constant in eV/K.",
+ "note_ar": "مختبر الحالة الصلبة، التجربة 3: m مقدار ميل ln σ مع 1/T بالكلفن، وخطؤه من مطابقة 13 قراءة. وk ثابت بولتزمان بوحدة eV/K.",
+ "formula": "E = 2k·m",
+ "values": {
+  "k": 8.617e-05,
+  "m": [
+   3875,
+   116
+  ]
+ },
+ "unit": "eV",
+ "accepted": 0.67
+}

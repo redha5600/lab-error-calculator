@@ -1,0 +1,20 @@
+{
+ "note": "Solid State Laboratory, experiment 1: t, F and R read on an oscilloscope (5 μs and 5 mA for a division), each to a tenth of a division.",
+ "note_ar": "مختبر الحالة الصلبة، التجربة 1: قُرئت t وF وR من راسم الإشارة، كل واحدة إلى عُشر تقسيمة (التقسيمة 5 μs و5 mA).",
+ "formula": "τ = t/ln(1 + F/R)",
+ "values": {
+  "t": [
+   4.0,
+   0.5
+  ],
+  "F": [
+   7.0,
+   0.5
+  ],
+  "R": [
+   8.0,
+   0.5
+  ]
+ },
+ "unit": "μs"
+}

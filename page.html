@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab Error Calculator</title>
+<style>
+:root{--paper:#F2E9D3;--card:#FBF7EC;--ink:#2B2118;--soft:#6B5A41;--red:#A82820;--brass:#B97F35;--line:#D8C8A0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Times New Roman",Tinos,serif}
+main{max-width:1060px;margin:auto;padding:22px 20px 50px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--red);padding-bottom:8px;margin-bottom:16px}
+h1{font-size:30px;margin:0}header p{margin:0;color:var(--soft);flex:1 1 260px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 13px;cursor:pointer}
+button:hover{border-color:var(--red)}button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}button.sign{padding:2px 10px;min-width:36px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input,select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%}
+::placeholder{color:#7A6A4E}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#formula{font-size:23px}.maths{direction:ltr;unicode-bidi:isolate}
+label.t{display:block;color:var(--soft);font-size:16px;margin-bottom:3px}
+table{width:100%;border-collapse:collapse}th{font-weight:normal;color:var(--soft);text-align:start;font-size:16px;padding:0 4px 4px}
+td{padding:4px}td.n{font-size:21px;font-style:italic;white-space:nowrap;width:1%}td.a{width:86px}
+.three{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:12px}
+#read{color:var(--soft);min-height:27px;margin:7px 0 0}#read.bad{color:var(--red)}
+#answer{font-size:31px;font-weight:bold;text-align:center;min-height:46px}
+#said p{margin:6px 0}#said .first{font-weight:bold}
+.bar{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:5px 0}.bar i{display:block;height:13px;border-radius:4px;background:var(--brass);min-width:2px}.bar.top i{background:var(--red)}
+.bar b{font-style:italic;font-weight:normal}
+#steps{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:18px/1.75 "Times New Roman",Tinos,serif;text-align:left}
+#note{color:var(--soft);font-size:16px;margin:8px 0 0}#note:empty{display:none}
+</style></head><body><main>
+<header><h1 data-w="title"></h1><p data-w="line"></p><button id="turn" type="button"></button></header>
+<div class="card">
+ <label class="t" for="formula" data-w="formula"></label>
+ <input id="formula" class="maths" dir="ltr" placeholder="g = 4π²L/T²" autocomplete="off" spellcheck="false" autofocus>
+ <p id="read" role="status"></p>
+ <div class="row" id="signs" dir="ltr"></div>
+ <div class="row"><span data-w="examples"></span><span id="examples" class="row" style="margin:0"></span><button type="button" id="clear" data-w="clear"></button></div>
+ <p id="note"></p>
+</div>
+<div class="two"><div class="card">
+ <table id="cells" hidden><thead><tr><th></th><th data-w="value"></th><th data-w="error"></th><th id="ha" data-w="angle"></th></tr></thead><tbody></tbody></table>
+ <p id="empty" data-w="empty" style="margin:0;color:var(--soft)"></p>
+ <div class="three"><div><label class="t" for="unit" data-w="unit"></label><input id="unit" dir="ltr" autocomplete="off"></div><div><label class="t" for="accepted" data-w="accepted"></label><input id="accepted" dir="ltr" autocomplete="off"></div><div><label class="t" for="method" data-w="method"></label><select id="method"><option value="quadrature" data-w="quadrature"></option><option value="max" data-w="max"></option></select></div></div>
+</div>
+<div class="card"><div id="answer" class="maths" role="status"></div><div id="bars"></div><div id="said"></div></div></div>
+<div class="card" id="report" hidden><div class="row" style="margin:0 0 10px"><button type="button" class="main" id="copy" data-w="copy"></button><button type="button" id="latex" data-w="latex"></button><span id="done" role="status"></span></div><pre id="steps" dir="ltr"></pre></div>
+</main><script>
+const EXAMPLES=/*EXAMPLES*/[];
+const WORDS={
+ title:['Lab Error Calculator','حاسبة الخطأ للمختبر'],line:['Write the formula as by hand, and what you measured.','اكتب المعادلة كما بيدك، ثم ما قسته.'],formula:['Formula','المعادلة'],examples:['Examples:','أمثلة:'],clear:['Clear','ابدأ من جديد'],
+ value:['Value, or repeated readings','القيمة، أو قراءات مكررة'],error:['Its error (±)','خطؤها (±)'],angle:['Angle','الزاوية'],empty:['Each symbol of the formula gets a line here.','كل رمز في المعادلة يأخذ سطراً هنا.'],unit:['Unit','الوحدة'],accepted:['Accepted value','القيمة المقبولة'],method:['Errors added','جمع الأخطاء'],
+ quadrature:['as squares (usual)','بالتربيع (المعتاد)'],max:['the largest possible','أكبر خطأ ممكن'],copy:['Copy the steps','انسخ الخطوات'],latex:['Copy LaTeX','انسخ LaTeX'],copied:['Copied','نُسخت'],read:['Read as: ','قُرئت هكذا: '],lost:['The program was closed. Start it again: python window.py','أُغلق البرنامج. شغّله من جديد: python window.py'],
+ pendulum:['Pendulum','البندول'],geiger_plateau_slope:['Geiger plateau','هضبة غايغر'],minority_carrier_lifetime:['Carrier lifetime','عمر الحاملات'],germanium_band_gap:['Band gap','فجوة الطاقة'],thermistor_coefficient:['Thermistor','الثرمستور']};
+const $=id=>document.getElementById(id),kept={},make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+let lang=/[?&]lang=ar/.test(location.search)||(!/[?&]lang=/.test(location.search)&&(navigator.language||'').startsWith('ar'))?1:0,names=[],last=null,turn=0,wait=0;
+const w=k=>(WORDS[k]||[k,k])[lang];
+function speak(){document.documentElement.lang=lang?'ar':'en';document.documentElement.dir=lang?'rtl':'ltr';document.title=w('title');document.querySelectorAll('[data-w]').forEach(e=>e.textContent=w(e.dataset.w));$('turn').textContent=lang?'English':'العربية';
+ $('examples').replaceChildren(...EXAMPLES.map(x=>make('button',{type:'button',textContent:w(x.key),onclick:()=>show(x)})))}
+const cell=n=>kept[n]??={value:'',error:'',deg:null};
+function show(x){for(const n in kept)delete kept[n];$('formula').value=x.formula;for(const[n,v]of Object.entries(x.values)){const c=cell(n);if(typeof v=='string'&&v.includes('±'))[c.value,c.error]=v.split('±').map(s=>s.trim());else if(Array.isArray(v))[c.value,c.error]=v.map(String);else if(typeof v=='string')c.value=v;else{c.value=String(v);c.error='0'}}
+ $('unit').value=x.unit||'';$('accepted').value=x.accepted??'';$('method').value=x.method||'quadrature';noted=x;note();names=[];ask()}
+function rows(r){const angles=r.angles||[];for(const n of angles)if(cell(n).deg===null)cell(n).deg=true;
+ const key=JSON.stringify([r.names,angles]);if(key!==$('cells').dataset.key){$('cells').dataset.key=key;
+  $('cells').tBodies[0].replaceChildren(...r.names.map(n=>{const c=cell(n),box=(k)=>make('input',{value:c[k],autocomplete:'off',dir:'ltr',ariaLabel:n+': '+w(k),oninput:e=>{c[k]=e.target.value;later()}});
+   const a=make('select',{ariaLabel:n+': '+w('angle'),onchange:e=>{c.deg=e.target.value=='deg';ask()}},make('option',{value:'deg',textContent:'°'}),make('option',{value:'rad',textContent:'rad'}));a.value=c.deg===false?'rad':'deg';
+   return make('tr',{},make('td',{className:'n maths',textContent:n}),make('td',{},box('value')),make('td',{},box('error')),make('td',{className:'a',hidden:!angles.length},...(angles.includes(n)?[a]:[])))}))}
+ $('ha').hidden=!angles.length;$('cells').hidden=!r.names.length;$('empty').hidden=!!r.names.length;names=r.names;angleNames=angles}
+let angleNames=[],noted=null;const note=()=>$('note').textContent=noted?.[lang?'note_ar':'note']||'';
+function later(){clearTimeout(wait);wait=setTimeout(ask,120)}
+async function ask(){clearTimeout(wait);const mine=++turn,formula=$('formula').value;if(!formula.trim()){last=null;nothing();$('read').textContent='';rows({names:[],angles:[]});return}
+ const values={};for(const n in kept){const c=kept[n];values[n]=[c.value,c.error,...(angleNames.includes(n)&&c.deg?['deg']:[])]}
+ let r;try{r=await(await fetch('/solve',{method:'POST',body:JSON.stringify({formula,values,unit:$('unit').value,accepted:$('accepted').value,method:$('method').value,lang:lang?'ar':'en'})})).json()}catch(e){if(mine===turn){nothing();$('read').textContent=w('lost');$('read').className='bad'}return}
+ if(mine!==turn)return;last=r;$('read').className=r.ok?'':'bad';
+ if(!r.ok){nothing();$('read').textContent=lang?r.error_ar:r.error;return}
+ $('read').replaceChildren(w('read'),make('span',{className:'maths',dir:'ltr',textContent:r.formula}));const before=angleNames.join();rows(r);if(before!==angleNames.join())return ask();
+ nothing();const s=r.said;$('said').replaceChildren(...[s.advice,...s.notes,s.beside].filter(Boolean).map((t,i)=>make('p',{textContent:t,className:i?'':'first'})));if(!('value'in r))return;
+ $('answer').textContent=r.answer;const top=Math.max(...r.parts.map(p=>p.share));if(r.error)$('bars').replaceChildren(...r.parts.filter(p=>p.part).map(p=>make('div',{className:'bar'+(p.share===top?' top':'')},make('b',{className:'maths',textContent:p.name}),make('span',{},Object.assign(make('i'),{style:'width:'+100*p.share+'%'})),make('span',{dir:'ltr',textContent:Math.round(100*p.share)+'%'}))));
+ $('steps').textContent=r.steps.join('\n');$('report').hidden=false}
+function nothing(){$('answer').textContent='';$('bars').replaceChildren();$('said').replaceChildren();$('steps').textContent='';$('report').hidden=true;$('done').textContent=''}
+async function copy(text){try{await navigator.clipboard.writeText(text)}catch(e){const t=make('textarea',{value:text});document.body.append(t);t.select();document.execCommand('copy');t.remove()}$('done').textContent=w('copied')}
+$('signs').append(...'π√²³⁻¹·°θλμρωΔ'.match(/⁻¹|./gu).map(c=>make('button',{type:'button',className:'sign',textContent:c,ariaLabel:c,onclick:()=>{const f=$('formula'),a=f.selectionStart;f.setRangeText(c,a,f.selectionEnd,'end');f.focus();ask()}})));
+$('formula').addEventListener('input',()=>{noted=null;note();later()});for(const k of['unit','accepted'])$(k).addEventListener('input',later);$('method').addEventListener('change',ask);
+$('copy').onclick=()=>copy(last.steps.join('\n'));$('latex').onclick=()=>copy(last.latex);
+$('clear').onclick=()=>{show({formula:'',values:{}});$('formula').focus()};
+$('turn').onclick=()=>{lang=1-lang;speak();note();$('cells').dataset.key='';ask()};
+speak();const first=/[?&]example=(\w+)/.exec(location.search),x=first&&EXAMPLES.find(e=>e.key===first[1]);x?show(x):ask();
+</script></body></html>

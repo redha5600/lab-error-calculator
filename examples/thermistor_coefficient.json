@@ -1,0 +1,13 @@
+{
+ "note": "Solid State Laboratory, experiment 4: B of a thermistor from the fit of ln R against 1/T, and its temperature coefficient at 303 K.",
+ "note_ar": "مختبر الحالة الصلبة، التجربة 4: B للثرمستور من مطابقة ln R مع 1/T، ومعامله الحراري عند 303 K.",
+ "formula": "α = −B/T²",
+ "values": {
+  "B": [
+   1374,
+   103
+  ],
+  "T": 303.15
+ },
+ "unit": "1/K"
+}
