@@ -57,6 +57,10 @@ I worked out errors of my own university experiments with it. They are in [`exam
 | Energy gap of germanium, from a fitted slope | 0.668 ± 0.020 eV | The accepted 0.67 eV is inside the error. |
 | Temperature coefficient of a thermistor | −0.0150 ± 0.0011 K⁻¹ | |
 
+The LaTeX of the second one, as it stands in a report:
+
+<p align="center"><img src="docs/report.png" alt="The equations for the lifetime of minority carriers: the formula, its three partial derivatives, the error, and the result (6.4 ± 0.9) μs" width="620"></p>
+
 ## Good to know
 - **It asks instead of guessing.** `1/2πf` may mean two things, so it asks for `1/(2πf)` or `(1/2)πf`. It always shows the formula as it read it.
 - **The measurements are taken as independent**, and their errors as small. When an error is too large for this way, it says so.
